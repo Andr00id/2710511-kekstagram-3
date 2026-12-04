@@ -1,3 +1,5 @@
+import { showBigPicture } from './big-picture.js';
+
 const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture');
 
@@ -8,6 +10,11 @@ function renderPictures(pictures) {
     const pictureElement = pictureTemplate.content
       .querySelector('.picture')
       .cloneNode(true);
+
+    pictureElement.addEventListener('click', (evt) => {
+      evt.preventDefault();
+      showBigPicture(picture);
+    });
 
     const image = pictureElement.querySelector('.picture__img');
     image.src = picture.url;
