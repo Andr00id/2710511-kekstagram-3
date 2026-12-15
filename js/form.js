@@ -1,3 +1,5 @@
+import { resetScale } from './scale.js';
+import { resetEffect } from './effects.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
@@ -16,6 +18,8 @@ cancelButton.addEventListener('click', () => {
 
   uploadForm.reset();
   uploadInput.value = '';
+  resetScale();
+  resetEffect();
 });
 
 document.addEventListener('keydown', (evt) => {
@@ -25,6 +29,8 @@ document.addEventListener('keydown', (evt) => {
 
     uploadForm.reset();
     uploadInput.value = '';
+    resetScale();
+    resetEffect();
   }
 });
 
