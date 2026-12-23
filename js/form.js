@@ -1,5 +1,7 @@
 import { resetScale } from './scale.js';
 import { resetEffect } from './effects.js';
+import { sendData } from './api.js';
+import { showSuccessMessage, showErrorMessage } from './messages.js';
 const uploadForm = document.querySelector('.img-upload__form');
 const uploadInput = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
@@ -24,6 +26,10 @@ cancelButton.addEventListener('click', () => {
 
 document.addEventListener('keydown', (evt) => {
   if (evt.key === 'Escape') {
+    if (document.querySelector('.error, .success')) {
+      return;
+    }
+
     uploadOverlay.classList.add('hidden');
     document.body.classList.remove('modal-open');
 
@@ -64,7 +70,22 @@ pristine.addValidator(
 );
 
 uploadForm.addEventListener('submit', (evt) => {
-  if (!pristine.validate()) {
-    evt.preventDefault();
+  evt.preventDefault();
+
+  if (pristine.validate()) {
+    const formData = new FormData(uploadForm);
+
+    sendData(formData)
+      .then(() => {
+        uploadForm.reset();
+        uploadOverlay.classList.add('hidden');
+        document.body.classList.remove('modal-open');
+        resetScale();
+        resetEffect();
+        showSuccessMessage();
+      })
+      .catch(() => {
+        showErrorMessage();
+      });
   }
 });

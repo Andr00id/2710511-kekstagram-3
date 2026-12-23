@@ -1,14 +1,16 @@
-import { createPhotos } from './data.js';
+import { getData } from './api.js';
+import { showError } from './show-error.js';
 import { renderPictures } from './pictures.js';
 import { updateScale } from './scale.js';
 import './form.js';
 import './effects.js';
 
-const arrPhotos = [];
+getData()
+  .then((photos) => {
+    renderPictures(photos);
+  })
+  .catch(() => {
+    showError();
+  });
 
-for (let i = 0; i < 25; i++) {
-  arrPhotos.push(createPhotos());
-}
-
-renderPictures(arrPhotos);
 updateScale();
