@@ -4,6 +4,10 @@ const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture');
 
 function renderPictures(pictures) {
+  picturesContainer.querySelectorAll('.picture').forEach((picture) => {
+    picture.remove();
+  });
+
   const fragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {
