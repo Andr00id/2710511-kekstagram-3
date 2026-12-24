@@ -7,10 +7,16 @@ const uploadInput = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
 const cancelButton = document.querySelector('.img-upload__cancel');
 const hashtagsInput = document.querySelector('.text__hashtags');
+const imagePreview = document.querySelector('.img-upload__preview img');
 
 uploadInput.addEventListener('change', () => {
-  uploadOverlay.classList.remove('hidden');
-  document.body.classList.add('modal-open');
+  const file = uploadInput.files[0];
+
+  if (file) {
+    imagePreview.src = URL.createObjectURL(file);
+    uploadOverlay.classList.remove('hidden');
+    document.body.classList.add('modal-open');
+  }
 });
 
 
