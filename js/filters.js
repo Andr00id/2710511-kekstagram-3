@@ -1,4 +1,7 @@
 import { renderPictures } from './pictures.js';
+const RERENDER_DELAY = 500;
+const RANDOM_PICTURES_COUNT = 10;
+
 const filters = document.querySelector('.img-filters');
 const defaultFilter = document.querySelector('#filter-default');
 const randomFilter = document.querySelector('#filter-random');
@@ -6,7 +9,7 @@ const discussedFilter = document.querySelector('#filter-discussed');
 
 let pictures = [];
 
-function debounce(callback, timeoutDelay = 500) {
+function debounce(callback, timeoutDelay = RERENDER_DELAY) {
   let timeoutId;
 
   return (...rest) => {
@@ -17,11 +20,13 @@ function debounce(callback, timeoutDelay = 500) {
 }
 const renderPicturesDebounced = debounce(renderPictures);
 
-function changeActiveFilter(activeButton) {
-  document.querySelector('.img-filters__button--active')
-    .classList.remove('img-filters__button--active');
+let activeButton = defaultFilter;
 
-  activeButton.classList.add('img-filters__button--active');
+function changeActiveFilter(newButton) {
+  activeButton.classList.remove('img-filters__button--active');
+
+  newButton.classList.add('img-filters__button--active');
+  activeButton = newButton;
 }
 
 defaultFilter.addEventListener('click', () => {
@@ -46,7 +51,7 @@ function setPictures(data) {
 function getRandomPictures() {
   const shuffledPictures = [...pictures].sort(() => Math.random() - 0.5);
 
-  return shuffledPictures.slice(0, 10);
+  return shuffledPictures.slice(0, RANDOM_PICTURES_COUNT);
 }
 
 function getDiscussedPictures() {

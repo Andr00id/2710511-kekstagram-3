@@ -1,3 +1,5 @@
+const DATA_ERROR_TIMEOUT = 5000;
+
 const dataErrorTemplate = document.querySelector('#data-error');
 
 function showError() {
@@ -6,8 +8,12 @@ function showError() {
   document.body.append(errorElement);
 
   setTimeout(() => {
-    document.querySelector('.data-error').remove();
-  }, 5000);
+    const error = document.querySelector('.data-error');
+
+    if (error) {
+      error.remove();
+    }
+  }, DATA_ERROR_TIMEOUT);
 }
 
 export { showError };

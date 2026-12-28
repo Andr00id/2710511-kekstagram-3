@@ -2,6 +2,7 @@ import { showBigPicture } from './big-picture.js';
 
 const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture');
+const pictureElementTemplate = pictureTemplate.content.querySelector('.picture');
 
 function renderPictures(pictures) {
   picturesContainer.querySelectorAll('.picture').forEach((picture) => {
@@ -11,9 +12,7 @@ function renderPictures(pictures) {
   const fragment = document.createDocumentFragment();
 
   pictures.forEach((picture) => {
-    const pictureElement = pictureTemplate.content
-      .querySelector('.picture')
-      .cloneNode(true);
+    const pictureElement = pictureElementTemplate.cloneNode(true);
 
     pictureElement.addEventListener('click', (evt) => {
       evt.preventDefault();

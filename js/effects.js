@@ -1,9 +1,3 @@
-const effectsList = document.querySelector('.effects__list');
-const imagePreview = document.querySelector('.img-upload__preview img');
-const effectLevel = document.querySelector('.img-upload__effect-level');
-const effectLevelSlider = document.querySelector('.effect-level__slider');
-const effectLevelValue = document.querySelector('.effect-level__value');
-
 const EFFECTS = {
   chrome: {
     min: 0,
@@ -42,6 +36,14 @@ const EFFECTS = {
   }
 };
 
+const effectsList = document.querySelector('.effects__list');
+const imagePreview = document.querySelector('.img-upload__preview img');
+const effectLevel = document.querySelector('.img-upload__effect-level');
+const effectLevelSlider = document.querySelector('.effect-level__slider');
+const effectLevelValue = document.querySelector('.effect-level__value');
+
+let currentEffect = null;
+
 noUiSlider.create(effectLevelSlider, {
   range: {
     min: 0,
@@ -54,41 +56,55 @@ noUiSlider.create(effectLevelSlider, {
 
 effectLevel.classList.add('hidden');
 
+effectLevelSlider.noUiSlider.on('update', () => {
+  if (!currentEffect) {
+    return;
+  }
+
+  const value = Number(effectLevelSlider.noUiSlider.get());
+
+  effectLevelValue.value = value;
+
+  imagePreview.style.filter =
+    `${currentEffect.filter}(${value}${currentEffect.unit})`;
+});
+
 effectsList.addEventListener('change', (evt) => {
   const effectName = evt.target.value;
 
   if (effectName === 'none') {
+    currentEffect = null;
     imagePreview.style.filter = '';
+    effectLevelValue.value = '';
     effectLevel.classList.add('hidden');
     return;
   }
 
-  const effect = EFFECTS[effectName];
+  currentEffect = EFFECTS[effectName];
 
   effectLevel.classList.remove('hidden');
 
   effectLevelSlider.noUiSlider.updateOptions({
     range: {
-      min: effect.min,
-      max: effect.max
+      min: currentEffect.min,
+      max: currentEffect.max
     },
-    step: effect.step
+    step: currentEffect.step
   });
 
-  effectLevelSlider.noUiSlider.set(effect.max);
-
-  effectLevelSlider.noUiSlider.on('update', () => {
-    const value = effectLevelSlider.noUiSlider.get();
-    effectLevelValue.value = Number(value);
-    imagePreview.style.filter =
-      `${effect.filter}(${value}${effect.unit})`;
-  });
+  effectLevelSlider.noUiSlider.set(currentEffect.max);
 });
 
 function resetEffect() {
   effectsList.querySelector('#effect-none').checked = true;
+
+  currentEffect = null;
+
   imagePreview.style.filter = '';
+  effectLevelValue.value = '';
+
   effectLevel.classList.add('hidden');
+  effectLevelSlider.noUiSlider.set(1);
 }
 
 export { resetEffect };
