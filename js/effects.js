@@ -79,7 +79,7 @@ effectsList.addEventListener('change', (evt) => {
 
   effectLevelSlider.noUiSlider.on('update', () => {
     const value = effectLevelSlider.noUiSlider.get();
-    effectLevelValue.value = value;
+    effectLevelValue.value = Number(value);
     imagePreview.style.filter =
       `${effect.filter}(${value}${effect.unit})`;
   });
