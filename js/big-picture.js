@@ -1,3 +1,5 @@
+const COMMENTS_STEP = 5;
+
 const bigPicture = document.querySelector('.big-picture');
 const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
 const likesCount = bigPicture.querySelector('.likes-count');
@@ -10,9 +12,21 @@ const closeButton = bigPicture.querySelector('.big-picture__cancel');
 const commentsCountBlock = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 
-const COMMENTS_STEP = 5;
 let currentComments = [];
 let shownComments = 0;
+
+function onDocumentKeydown(evt) {
+  if (evt.key === 'Escape') {
+    closeBigPicture();
+  }
+}
+
+function closeBigPicture() {
+  bigPicture.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+
+  document.removeEventListener('keydown', onDocumentKeydown);
+}
 
 function renderComments(comments) {
   const fragment = document.createDocumentFragment();
@@ -57,11 +71,6 @@ commentsLoader.addEventListener('click', () => {
   }
 });
 
-function closeBigPicture() {
-  bigPicture.classList.add('hidden');
-  document.body.classList.remove('modal-open');
-}
-
 function showBigPicture(picture) {
   bigPictureImage.src = picture.url;
   bigPictureImage.alt = picture.description;
@@ -89,16 +98,12 @@ function showBigPicture(picture) {
     commentsLoader.classList.remove('hidden');
   }
 
+  document.addEventListener('keydown', onDocumentKeydown);
+
   bigPicture.classList.remove('hidden');
   document.body.classList.add('modal-open');
 }
 
 closeButton.addEventListener('click', closeBigPicture);
-
-document.addEventListener('keydown', (evt) =>{
-  if (evt.key === 'Escape') {
-    closeBigPicture();
-  }
-});
 
 export { showBigPicture };
