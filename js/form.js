@@ -20,9 +20,9 @@ let isUploading = false;
 
 const pristine = new Pristine(uploadForm, {
   classTo: 'img-upload__field-wrapper',
-  errorClass: 'img-upload__field-wrapper--error',
+  errorClass: 'has-error',
   errorTextParent: 'img-upload__field-wrapper',
-  errorTextClass: 'img-upload__error-text'
+  errorTextClass: 'img-upload__field-wrapper--error'
 });
 
 function onDocumentKeydown(evt) {
@@ -127,18 +127,13 @@ uploadForm.addEventListener('submit', (evt) => {
 
   sendData(formData)
     .then(() => {
-      if (currentRequestId !== uploadRequestId) {
-        return;
+      if (currentRequestId === uploadRequestId) {
+        closeUploadForm();
       }
 
-      closeUploadForm();
       showSuccessMessage();
     })
     .catch(() => {
-      if (currentRequestId !== uploadRequestId) {
-        return;
-      }
-
       showErrorMessage();
     })
     .finally(() => {
@@ -158,9 +153,10 @@ uploadInput.addEventListener('change', () => {
       preview.style.backgroundImage = `url(${imagePreview.src})`;
     });
 
-    document.removeEventListener('keydown', onDocumentKeydown);
     uploadOverlay.classList.remove('hidden');
     document.body.classList.add('modal-open');
+
+    document.addEventListener('keydown', onDocumentKeydown);
   }
 });
 

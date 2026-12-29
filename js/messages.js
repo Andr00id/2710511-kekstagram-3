@@ -1,6 +1,7 @@
 function showMessage(template, buttonClass) {
   const message = template.content.cloneNode(true);
   const messageElement = message.querySelector('section');
+  const messageContent = messageElement.querySelector('.success__inner, .error__inner');
   const closeButton = message.querySelector(buttonClass);
 
   document.body.append(message);
@@ -18,7 +19,7 @@ function showMessage(template, buttonClass) {
   }
 
   function onDocumentClick(evt) {
-    if (!messageElement.contains(evt.target)) {
+    if (!messageContent.contains(evt.target)) {
       closeMessage();
     }
   }
